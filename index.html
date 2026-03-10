@@ -571,6 +571,11 @@
             font-weight: 500;
         }
 
+        .metric-highlight {
+            color: #1890ff !important;
+            font-weight: 600;
+        }
+
         .detail-table .star-item {
             color: #E8A000;
             font-weight: 600;
@@ -847,7 +852,7 @@
             color: var(--text-primary);
         }
         .compare-matrix .matrix-label-col {
-            width: 20%;
+            width: 15%;
             font-size: 11px;
             color: var(--text-secondary);
             font-weight: 500;
@@ -1109,8 +1114,10 @@
 
         function renderDetailSection(title, data) {
             if (!data) return '';
+            const highlightKeys = ['预估实际费用/月', '租期', '免租期', '空调时间'];
             const rows = Object.entries(data).map(([key, value]) => {
-                return `<tr><td>${key}</td><td>${value}</td></tr>`;
+                const valueClass = highlightKeys.includes(key) ? ' class="metric-highlight"' : '';
+                return `<tr><td>${key}</td><td${valueClass}>${value}</td></tr>`;
             }).join('');
             return `
                 <div class="detail-section">
@@ -1185,6 +1192,7 @@
                 { key: '配套与运营', title: '配套与运营' },
                 { key: '优劣势', title: '优劣势分析' }
             ];
+            const highlightKeys = new Set(['预估实际费用/月', '租期', '免租期', '空调时间']);
 
             let html = '';
             const colCount = officesList.length;
@@ -1223,12 +1231,13 @@
 
                 // 每个维度一行
                 allKeys.forEach(k => {
+                    const valueClass = highlightKeys.has(k) ? ' metric-highlight' : '';
                     html += `<tr>
                         <td class="matrix-label-col">${k}</td>
                         ${officesList.map(office => {
                             const d = office.detail;
                             const val = (d && d[key] && d[key][k]) || '-';
-                            return `<td class="matrix-value-col">${val}</td>`;
+                            return `<td class="matrix-value-col${valueClass}">${val}</td>`;
                         }).join('')}
                     </tr>`;
                 });
